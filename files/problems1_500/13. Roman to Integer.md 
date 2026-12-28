@@ -42,15 +42,15 @@ Explanation: M = 1000, CM = 900, XC = 90 and IV = 4.
 ```
 
 # Answer
-一个很朴素的解法是创建一个`哈希表`，然后列举出所有的字符组合情况。
+A straightforward approach is to create a hash table and enumerate every possible symbol combination.
 
-但是我们可以观察一下这个计算方法。当一个罗马数比它右边的罗马数大时，我们去这个罗马数的`正 int`, 反之，取它的`负 int`。以`MCMXCIV`为例，这个字符串代码的数字如下
+Observe the computation: when a Roman numeral is less than the numeral to its right, subtract its value; otherwise add it. For MCMXCIV:
 ```
 1000, -1000, 1000, -10, 100, -1, 5
 ```
-和为 1994
+The sum is 1994.
 
-怎么样，是不是很巧妙！
+An elegant trick!
 ```python
 class Solution:
     def romanToInt(self, s: str) -> int:

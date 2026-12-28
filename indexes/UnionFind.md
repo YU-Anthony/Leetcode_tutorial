@@ -1,4 +1,4 @@
-常见问题：
+Classic problems:
 1. Number of connected components
 2. The area of largest connected components
 - 947. Most Stones Removed with Same Row or Column

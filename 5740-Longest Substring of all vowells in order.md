@@ -16,8 +16,8 @@ Explanation: The longest beautiful substring in word is "aaaaeiiiiouuu" of lengt
 ```
 
 ## Solution
-将 a,e,i,o,u 看成 5 个状态。
-当我们在遍历字符串的每个字符时，都会处于其中的一个状态。如果当前在 u 状态，那么就可以对答案进行更新。
+Treat a, e, i, o, u as five states.
+As we scan each character, we are in one of these states. When we reach the u state, update the answer.
 
 ```python
 class Solution:

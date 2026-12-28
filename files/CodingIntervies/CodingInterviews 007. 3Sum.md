@@ -1,22 +1,22 @@
 # Question
-给定一个包含 n 个整数的数组 nums，判断 nums 中是否存在三个元素 a ，b ，c ，使得 a + b + c = 0 ？请找出所有和为 0 且 不重复 的三元组。
+Given an array nums of n integers, find all unique triplets a, b, c such that a + b + c = 0.
 
 Example 1:
 ```bash
-输入：nums = [-1,0,1,2,-1,-4]
-输出：[[-1,-1,2],[-1,0,1]]
+Input: nums = [-1,0,1,2,-1,-4]
+Output: [[-1,-1,2],[-1,0,1]]
 ```
 
 Example 2:
 ```bash
-输入：nums = []
-输出：[]
+Input: nums = []
+Output: []
 ```
 
 Example 3:
 ```bash
-输入：nums = [0]
-输出：[]
+Input: nums = [0]
+Output: []
 ```
 
 Answer:

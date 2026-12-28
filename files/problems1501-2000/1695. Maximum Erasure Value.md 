@@ -24,9 +24,9 @@ Constraints
 - 1 <= nums[i] <= 104
 
 # Answer
-经典 silding window 的解法且数组内容都为正
+A classic sliding window approach with positive array values.
 
-这里有个小技巧是我们用`set`来维护窗口内的数字，这样才不会 `TLE`
+Use a set to maintain the numbers in the window and avoid TLE.
 ```python3
 class Solution:
     def maximumUniqueSubarray(self, nums):

@@ -1,54 +1,54 @@
-> 参考资料：<br>
-> [【刷题总结】堆系列问题](https://blog.csdn.net/github_36955602/article/details/117666646)
-# 一. 堆的基本性质
-## 1. 堆的定义
-堆是一种特别的二叉树，具有两个特性
-- 完全二叉树
-- 每个节点的值都必须「大于等于」或者「小于等于」其孩子节点的值
-## 2. 堆的特性
-- 插入元素: O(logn)
-- 删除元素: O(logn)
-- 获取堆中的「最大值」或「最小值」: O(1)
-# 3. 堆的分类
- 最大堆：堆中每一个节点的值都「大于等于」其孩子节点的值
+> References:<br>
+> [Practice Summary — Heap Problems](https://blog.csdn.net/github_36955602/article/details/117666646)
+# I. Heap Fundamentals
+## 1. Definition
+A heap is a special binary tree with two properties:
+- It is a complete binary tree.
+- Each node's value is either greater than or equal to, or less than or equal to, the values of its children, depending on heap type.
+## 2. Heap properties
+- Insert an element: O(log n)
+- Remove the root: O(log n)
+- Retrieve the maximum or minimum (root): O(1)
+# 3. Heap types
+ Max heap: every node's value is greater than or equal to its children's values.
 
- 最小堆：堆中每一个节点的值都「小于等于」其孩子节点的值
- > 注意 Python 语言中只有最小堆是内置的，如果想要实现「最大堆」，我们可以将所有元素取负再存入最小堆中，这样对堆顶元素取负仍可以得到最大值。
+ Min heap: every node's value is less than or equal to its children's values.
+ > Traditionally, Python's heapq interface provides a min heap. To simulate a max heap, negate all values before insertion and negate the root again when retrieving the maximum.
 
- # 二. 堆的应用
- 我觉得最开始接触到这道题的难点时不知道怎么用「最小堆」。本题使用了python `heapq`模块
-- `heapq.heapify`, 原地把 list 调成堆，其中第一个元素是最小的元素
-- `heapq.heappop`,  弹出堆顶元素
-- `heapq.heappush`, 将新元素增加到堆中
-- `heapq.heapreplace`, 替换堆顶元素
- ### 找前 K 大元素
- 解法1
+ # II. Heap Applications
+ The initial challenge is knowing how to use a min heap. This problem uses Python's `heapq` module.
+- `heapq.heapify`: transform a list into a heap in place, with the smallest element at the root.
+- `heapq.heappop`: remove the root.
+- `heapq.heappush`: insert a new element into the heap.
+- `heapq.heapreplace`: replace the root.
+ ### Find the top K largest elements
+ Approach 1
  ```
-1. 创建一个「最大堆」；
-2. 将所有元素都加到「最大堆」中；
-3. 通过边删除边遍历方法，将堆顶元素删除，并将它保存到结果集 T 中；
-4. 重复3步骤 K 次，直到取出前K个最大的元素；
+1. Create a max heap.
+2. Insert all elements into the max heap.
+3. Remove the root and append it to result T.
+4. Repeat step 3 K times to retrieve the K largest elements.
  ```
- 解法2
+ Approach 2
  ```
-1.创建一个大小为 K 的「最小堆」；
-2.依次将元素添加到「最小堆」中；
-3.当「最小堆」的元素个数达到 K 时，将当前元素与堆顶元素进行对比：
-4.如果当前元素小于堆顶元素，则放弃当前元素，继续进行下一个元素；
-5.如果当前元素大于堆顶元素，则删除堆顶元素，将当前元素加入到「最小堆」中。
-6.重复步骤 2 和步骤 3，直到所有元素遍历完毕。
+1. Create a min heap of capacity K.
+2. Insert elements into the min heap one by one.
+3. When the heap contains K elements, compare the current element with the root:
+4. If the current element is smaller than the root, skip it.
+5. If it is larger than the root, remove the root and insert the current element.
+6. Repeat until all elements have been processed.
  ```
  > [973.K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/)<br>
  > [373.Find K Pairs with Smallest Sums](https://leetcode.com/problems/find-k-pairs-with-smallest-sums/)
 
  > [347. Top K Frequent Elements](https://leetcode.com/problems/top-k-frequent-elements/)
 
-`最小堆`, `bucket sort`。这道题要求出现频率前k高的元素，我们可以用 `hashtable`来存各个元素的频数，然后用大小为k的「最小堆」去存各个元素，最后堆内即为较大的 k 个元素。
+Min heap or bucket sort. To find the K most frequent elements, count frequencies with a hash table, then maintain a min heap of size K.
 
-⚠️ 这道题的「桶排序」方法也要掌握
+Also master the bucket sort approach.
 > [692.Top K Frequent Words](https://leetcode.com/problems/top-k-frequent-words/)
 
-这道题和`347`很像，但是要注意字典排序
+Similar to problem 347, but account for lexicographic ordering.
 
 > [451.Sort Characters By Frequency](https://leetcode.com/problems/sort-characters-by-frequency/)
 
@@ -59,36 +59,36 @@
 
 `hard`
 
-### 第 K 大元素
+### Kth largest element
 > [703. Kth Largest Element in a Stream](https://leetcode.com/problems/kth-largest-element-in-a-stream/)
 
-求数据流中第 K 大元素。一个大小为 K 的最小堆存较大的 K 个数，小于堆顶元素则放弃，大于堆顶元素则入堆，堆顶即为第 K 大元素。
+To find the Kth largest element in a stream, maintain a min heap of size K containing the K largest numbers. Skip elements smaller than the root and insert larger ones, evicting the root. The root is the Kth largest.
 > [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
 Similar to `703`, pay attention to `quick sort` method
 
 > [378. Kth Smallest Element in a Sorted Matrix](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
 
-在二维矩阵中找第K小的数。同样是找第K小的数，只是变为了二维数组，用一个大小为K存较小元素的大顶堆，小于堆顶的元素可以入堆，遍历完后堆顶即为结果。Be careflul the way to construct heap
+Find the Kth smallest element in a matrix using a max heap of size K containing the K smallest values. Replace the root when a smaller element is encountered. The final root is the answer. Be careful when constructing the heap.
 
 > [264. Ugly Number II](https://leetcode.com/problems/ugly-number-ii/)
 
-求返回第 n 个丑数。暴力破解求前 n 个丑数，放到大小为 n 的堆中，堆顶即为第 n 个丑数。
+Find the nth ugly number by generating candidates in ascending order using a min heap and a set to avoid duplicates.
 
 > [313. Super Ugly Number](https://leetcode.com/problems/super-ugly-number/)
 
-跟上面这道题几乎一样，只是质因子的定义不同了
+Almost identical to the previous problem, except the prime factors differ.
 
-### 找中位数
+### Find the median
 > [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
 
-求数据流中的中位数。其实中位数问题只是特殊的`第k大元素的问题`。构造一个最小堆（存大于等于中位数的所有数）和一个最大堆（存小于等于中位数的所有数），保持最小堆的元素数量最多比最大堆的元素数量多1. 那么最后中位数就是两堆堆顶的平均值或者，最小堆的堆顶。
+The median of a stream is a special order-statistics problem. Maintain a min heap for the upper half and a max heap for the lower half. Keep the min heap's size equal to the max heap's size or one larger. The median is either the average of both roots or the min heap's root.
 
-### 堆排序
+### Heap sort
 > [1046. Last Stone Weight](https://leetcode.com/problems/last-stone-weight/)
 
-`medium`. 每次选最大的两块石头粉碎，为了实现每次都取到最大的石头，我们用`heap`数据结构
+Medium. Repeatedly smash the two largest stones; a heap efficiently retrieves the largest stones.
 
 > [355.Design Twitter](https://leetcode.com/problems/design-twitter/)
 
-`hard`。 用`heap`结构来表示最近访问的 tweets.
+Hard. Use a heap to track the most recent tweets.

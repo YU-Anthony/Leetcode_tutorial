@@ -38,7 +38,7 @@ Output: true
 Explanation: The string contains "acb" which is a permutation of the given pattern.
 ```
 
-## 官方答案
+## Official solution
 This problem follows the Sliding Window pattern, and we can use a similar sliding window strategy as discussed in Longest Substring with K Distinct Characters. We can use a HashMap to remember the frequencies of all characters in the given pattern. Our goal will be to match all the characters from this HashMap with a sliding window in the given string. Here are the steps of our algorithm:
 
 - Create a HashMap to calculate the frequencies of all characters in the pattern.

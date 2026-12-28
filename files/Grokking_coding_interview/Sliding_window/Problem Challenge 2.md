@@ -25,7 +25,7 @@ Output: [2, 3, 4]
 Explanation: The three anagrams of the pattern in the given string are "bca", "cab", and "abc".
 ```
 # Answer
-这道题其实跟 Problem Challenge 1 很像，稍微改一下就行
+Very similar to Problem Challenge 1, with a small modification.
 ```python
 def find_string_anagrams(str1, pattern):
     window_start, matched = 0, 0

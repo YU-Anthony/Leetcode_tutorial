@@ -1,31 +1,31 @@
 
 # Introduction
 ![](https://img-blog.csdnimg.cn/20210117171307407.png)
-## 01 背包
-有 n 件物品和一个最多能背重量为w的背包。第i件物品的重量是 weight[i], 得到的价值是value[i]。每件物品只能用一次，求解将哪些物品放入背包使得物品价值总和最大。
+## 0/1 Knapsack
+Given n items and a knapsack of capacity w, item i has weight weight[i] and value value[i]. Each item may be selected at most once. Find the selection that maximizes the total value without exceeding capacity.
 
-背包问题往往用 DP 来解。
-DP五步走：
+Knapsack problems are often solved using dynamic programming.
+Five steps of dynamic programming:
 
-### 1. 确定 dp 数组及下标含义
+### 1. Define the DP array and the meaning of its indices
 
-dp[i][j] 表示从下标为[0-i]的物品里任意取，放进容量为j的背包，价值总和最大是多少。
-### 2. 确定递推公式
-有两个方向可以推出 dp[i][j]
-- 不放物品 i, 那 dp[i][j] 就等于 dp[i - 1][j]
-- 放物品 i, dp[i][j] = dp[i - 1][j - weight[i]] + value[i]
+dp[i][j] is the maximum total value obtainable by selecting items from indices [0, i] with a knapsack capacity of j.
+### 2. Define the recurrence
+There are two possibilities for dp[i][j]:
+- Exclude item i: dp[i][j] = dp[i - 1][j].
+- Include item i: dp[i][j] = dp[i - 1][j - weight[i]] + value[i].
 
-### 3. 如何初始化
-1. 如果背包容量j为0的话，即dp[i][0]，无论是选取哪些物品，背包价值总和一定为0。
-2. i为0，存放编号0的物品的时候，
-    - 那么很明显当 j < weight[0]的时候，dp[0][j] 应该是 0，因为背包容量比编号0的物品重量还小。
+### 3. Initialize the DP table
+1. If capacity j is 0, dp[i][0] = 0 regardless of the selected items (assuming positive weights).
+2. When i = 0, only item 0 is available:
+    - If j < weight[0], dp[0][j] = 0, because item 0 cannot fit.
 
-    - 当j >= weight[0]时，dp[0][j] 应该是value[0]，因为背包容量放足够放编号0物品。
+    - If j >= weight[0], dp[0][j] = value[0], because item 0 can fit.
 
-### 4. 确定遍历顺序
-先遍历物品还是先遍历背包？
+### 4. Determine the traversal order
+Should we iterate over items or capacities first?
 # Problems
-## 1. 组合问题
-## 2. True, False 问题
+## 1. Counting combinations
+## 2. True/false problems
 [139. Word Break](https://leetcode.com/problems/word-break/)<br>
-## 3. 最大、最小问题
+## 3. Maximization and minimization problems

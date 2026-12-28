@@ -26,7 +26,7 @@ Explanation: Longest substrings with distinct characters are "abc" & "cde".
 # Answer
 This problem follows the Sliding Window pattern, and we can use a similar dynamic sliding window strategy as discussed in Longest Substring with K Distinct Characters. We can use a HashMap to remember the last index of each character we have processed. Whenever we get a duplicate character, we will shrink our sliding window to ensure that we always have distinct characters in the sliding window.
 
-官方答案：
+Official solution:
 ```python
 def non_repeat_substring(str1):
   window_start = 0
@@ -60,7 +60,7 @@ main()
 - TC: O(N)
 - SC: O(K), K is the number of distinct characters
 
-自己的答案：
+My solution:
 ```python
 from collections import defaultdict
 def non_repeat_substring(str):

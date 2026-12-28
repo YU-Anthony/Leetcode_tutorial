@@ -1,11 +1,11 @@
 # Leetcode_tutorial
-持续学习，每天进步一点点,顺利上岸!
+Keep learning, improve a little every day, and land that next role!
 
-刷题的规则是：
-- 按分类刷；每个分类从 Easy 到 Medium 顺序刷；
-- 优先刷 树、链表、二分查找、DFS、BFS 等面试常考类型；
-- 优先刷题号靠前的题目；
-- 优先刷点赞较多的题目；
+Practice guidelines:
+- Practice by category, progressing from Easy to Medium.
+- Prioritize common interview topics such as trees, linked lists, binary search, DFS, and BFS.
+- Prioritize problems with lower problem numbers.
+- Prioritize highly liked problems.
 
 ## Algorithm References
 
@@ -16,9 +16,9 @@ Concise algorithm notes, reusable Python templates, recognition signals, and cla
 - [Sliding Window](indexes/Sliding-Window.md)
 - [Binary Search](indexes/Binary-Search.md)
 
-Code now ! Day Day up!
+Code every day. Keep getting better!
 
-目前的进度：
-Top Interview Questions ing!
+Current progress:
+Working through Top Interview Questions.
 
-继续加油!
+Keep going!

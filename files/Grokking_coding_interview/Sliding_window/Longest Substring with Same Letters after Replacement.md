@@ -29,7 +29,7 @@ We could use a `HashMap` to store the frequency of each letter
 - Keep track of the count of maximum repeating letter `maxRepeatLetterCount`in any window
     - If windowLength - maxRepeatLetterCount > k, we shrink the window 
 - Keep update the windowLength
-## 自己的答案
+## My solution
 ```python
 from collections import defaultdict
 def length_of_longest_substring(str1, k):
@@ -48,7 +48,7 @@ def length_of_longest_substring(str1, k):
 
 
 
-## 官方答案
+## Official solution
 
 This problem follows the Sliding Window pattern, and we can use a similar dynamic sliding window strategy as discussed in Longest Substring with Distinct Characters. We can use a HashMap to count the frequency of each letter.
 
